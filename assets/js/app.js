@@ -1,3 +1,4 @@
+
 // Burger Menu Functionality (Optional placeholder if needed in future)
 const burger = document.querySelector(".burger-menu");
 const ul = document.querySelector("nav ul");
@@ -29,11 +30,8 @@ const nextSlide = () => {
 
   // Calculate next slide
   let next = current.nextElementSibling;
-  // If next is not a slide (e.g. ended list), loop back to start
-  // Note: logic depends on slides being siblings.
-  // Better to use the NodeList index to find the next one.
-
-  // Let's use indices for robustness
+  
+  // Use indices for robustness
   let currentIndex = Array.from(slides).indexOf(current);
   let nextIndex = (currentIndex + 1) % slides.length;
   let nextSlide = slides[nextIndex];
@@ -63,23 +61,49 @@ if (slides.length > 0) {
 // scroll to top functionality
 const scrollUp = document.querySelector("#scroll-up");
 
-scrollUp.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "smooth",
+if (scrollUp) {
+  scrollUp.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
   });
-});
-
-
+}
 
 // Close hamburger menu when a link is clicked
-
-// Select nav links
 const navLink = document.querySelectorAll(".nav-link");
 
 navLink.forEach((link) =>
   link.addEventListener("click", () => {
-    ul.classList.remove("show");
+    if (ul) ul.classList.remove("show");
   })
 );
+
+// Theme Toggle Functionality
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.querySelector(".theme-icon");
+const body = document.body;
+
+// Check for saved theme preference or system preference
+const savedTheme = localStorage.getItem("theme");
+const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+  body.classList.add("dark-mode");
+  if(themeIcon) themeIcon.setAttribute("name", "sunny-outline");
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    body.classList.toggle("dark-mode");
+    
+    if (body.classList.contains("dark-mode")) {
+      if(themeIcon) themeIcon.setAttribute("name", "sunny-outline");
+      localStorage.setItem("theme", "dark");
+    } else {
+      if(themeIcon) themeIcon.setAttribute("name", "moon-outline");
+      localStorage.setItem("theme", "light");
+    }
+  });
+}
